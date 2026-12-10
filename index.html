@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lembar Perhitungan Dosis Obat – Instalasi Anestesi | RS Universitas Airlangga</title>
 <style>
-:root{--navy:#0a2a66;--yel:#ffc928;--yel-soft:#fff4c7;--line:#c6d0e4}
+:root{--navy:#102C46;--yel:#E7B94D;--yel-soft:#FBF1D6;--line:#C9D6E2;--lb:#EAF2F8;--ok:#2E7D4F;--wn:#B26A00;--bad:#B3261E}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:var(--navy);font-family:"Segoe UI",Calibri,Arial,sans-serif}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:3px solid var(--yel)}
@@ -129,46 +129,92 @@ details.card[open]>summary{border-bottom:2px solid var(--yel);padding-bottom:8px
 .app :focus-visible,.pvbar :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .hep{display:block;margin-top:2px;font-size:6.6pt;font-weight:800;color:#8a1c1c;border:1px solid #c0392b;background:#fff4c7;padding:1px 3px}
 @media print{.dock{display:none!important}}
+
+/* ===== V3 SHELL ===== */
+body{font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+#shell{display:flex;min-height:100vh;background:var(--lb)}
+#side{width:224px;background:var(--navy);color:#fff;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:14px 10px;z-index:30}
+.brand{display:flex;gap:8px;align-items:center;padding:4px 6px 14px;border-bottom:1px solid #ffffff30;margin-bottom:10px}
+.brand img{height:34px;background:#fff;border-radius:6px;padding:2px}.brand b{font-size:13px;line-height:1.2}
+.nv{display:flex;gap:10px;align-items:center;background:none;border:0;color:#d5e3f0;font:600 14px inherit;padding:11px 12px;border-radius:8px;cursor:pointer;text-align:left;width:100%;border-left:4px solid transparent}
+.nv svg,.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nv.on{background:#ffffff1c;color:#fff;border-left-color:var(--yel)}
+.nv:hover{background:#ffffff12}
+#main{margin-left:224px;flex:1;min-width:0;padding-bottom:40px}
+#top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--yel);display:flex;gap:10px;align-items:center;padding:10px 20px;flex-wrap:wrap}
+#top h1{margin:0;font-size:18px;flex:1;min-width:120px}
+.btn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:9px 14px;font:700 13px inherit;cursor:pointer;min-height:40px}
+.btn.p{background:var(--navy);color:#fff}.btn.y{background:var(--yel)}.btn.d{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nv:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.pgs{padding:18px 20px;max-width:1180px}
+.pgs>section{margin:0}.pgs [hidden]{display:none!important}
+.cd2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.cd2 h2{margin:0 0 12px;font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gr2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.x label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}
+.x input,.x select{width:100%;min-height:44px;border:1.5px solid #b8c4dd;border-radius:8px;padding:8px 10px;font:600 15px inherit;color:var(--navy);background:#fff}
+.x input[aria-invalid=true]{border-color:var(--bad)}
+.x .key input{font-size:20px;border-color:var(--navy)}
+.fe{font-size:11.5px;font-weight:600;color:var(--bad)}.fe:empty{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--lb);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}.chip:empty{display:none}
+.chip.ok{background:#E6F4EA;color:var(--ok)}.chip.wn{background:#FFF3DC;color:var(--wn)}
+.warn{display:none;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;background:#FFF3DC;border:2px solid var(--wn);color:#7a4a00}.warn.on{display:block}
+.mut{color:#51608a;font-size:13px}
+.fc{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:700 12px inherit;cursor:pointer;color:var(--navy)}.fc.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cc header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.cc h3{margin:0;font-size:16px}
+.cc .rl{font-size:11px;font-weight:700;color:#51608a;margin-top:4px}
+.res{font-size:30px;font-weight:800;line-height:1.1;background:var(--lb);border-left:5px solid var(--yel);border-radius:8px;padding:10px 12px;word-break:break-word}
+.res.s{font-size:17px}
+.rgw{font-size:12px;font-weight:700;color:var(--wn);min-height:0}.rgw:empty{display:none}
+.cc details{font-size:12px}.cc summary{cursor:pointer;font-weight:700;min-height:28px}
+.cc table{font-size:12px}.tb{max-height:260px;overflow:auto}
+.cc.h{display:none}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hi{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap;background:#fff}
+.hi b{font-size:14px}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}#toast.on{opacity:1}
+#bnav{display:none}
+@media(max-width:820px){
+ #side{display:none}#main{margin-left:0;padding-bottom:84px}
+ #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--navy);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ #bnav .nv{flex-direction:column;gap:2px;font-size:10px;padding:6px 2px;border-left:0;border-top:3px solid transparent;text-align:center;align-items:center}
+ #bnav .nv.on{border-top-color:var(--yel)}
+ .pgs{padding:12px}#top{padding:8px 12px}#top h1{font-size:16px}
+ .res{font-size:26px}
+}
+body.previewing #shell,body.previewing #toast,body.previewing #bnav{display:none}
+@media print{#shell,#toast,#bnav{display:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
- <header class="top"><img id="formLogo" alt="Logo RS Universitas Airlangga"><h1>Perhitungan Dosis Obat<br><small>Instalasi Anestesi</small></h1></header>
- <main class="main">
-  <section class="card"><h2>Berat dan ukuran tubuh</h2><div class="g">
-   <label class="key">Berat badan (kg) <i class="req">wajib</i><input id="bb" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 60,5" aria-describedby="bbWarn"></label>
-   <label class="key">Tinggi badan (cm)<input id="tb" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 165"></label>
-   <label>Umur<div class="agef"><input id="umur" type="text" inputmode="decimal" autocomplete="off"><select id="umurSatuan" aria-label="Satuan umur"><option value="hari">hari</option><option value="bulan">bulan</option><option value="tahun" selected>tahun</option></select></div></label>
-   <label>Tanggal operasi<input id="tgl" type="date"></label>
-   <div class="chips w"><span class="chip">BSA <b id="bsaPrev">–</b> m²</span><span class="chip" id="kat"></span></div>
-   <div class="warn" id="warn" role="alert"></div>
-   <div class="warn" id="bbWarn" role="alert"></div>
-  </div></section>
-  <section class="card"><h2>Identitas pasien (ikut tercetak)</h2><div class="g">
-   <label class="w">Nomor Rekam Medis (No. RM)<input id="rm" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Nomor rekam medis" aria-describedby="rmErr"><span class="fe" id="rmErr" role="alert"></span></label>
-   <label class="w">Nama<input id="nama" autocomplete="off"></label>
-   <label class="w">Diagnosis (Dx)<input id="dx" autocomplete="off"></label>
-   <label class="w">Operasi (Op)<input id="op" autocomplete="off"></label>
-   <label>OK<input id="ok" autocomplete="off"></label>
-   <label>Siap darah<input id="darah" autocomplete="off"></label>
-  </div></section>
-  <details class="card" id="dxBox"><summary>Pengenceran Precedex <span class="chip" id="dxSum"></span></summary><div class="g">
-   <label>Konsentrasi (mcg/mL)<input id="dxC" type="number" inputmode="decimal" step="any" min="0" value="4"></label>
-   <label>Total obat (mcg)<input id="dxT" type="number" inputmode="decimal" step="any" min="0" value="200"></label>
-   <label>Volume akhir (mL)<input id="dxV" type="number" inputmode="decimal" step="any" min="0" value="50"></label>
-   <label>Pelarut<input id="dxP" type="text" autocomplete="off" value="PZ (NaCl 0,9%)"></label>
-   <div class="bsaPrev" id="dxInfo"></div>
-   <div class="warn" id="dxWarn" role="alert"></div>
-   <p class="note w" style="margin:0">Dosis Precedex dalam <b>mcg/kg/JAM</b>, bukan per menit. 1 cc = 1 mL.</p>
-  </div></details>
-  <p class="hint2" id="pvHint" aria-live="polite"></p>
- </main>
- <div class="dock"><div class="acts"><button class="p" id="previewBtn" type="button">Lihat preview lembar</button><button class="r" id="resetBtn" type="button">Kosongkan</button></div></div>
-</div>
-
+<div id="shell"><aside id="side"><div class="brand"><img id="formLogo" alt="Logo RS Universitas Airlangga"><b>Dosis Obat<br>Instalasi Anestesi</b></div><button class="nv" data-p="dash" type="button"><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span>Dashboard</span></button><button class="nv" data-p="pasien" type="button"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span>Data Pasien</span></button><button class="nv" data-p="kalk" type="button"><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span>Kalkulator Obat</span></button><button class="nv" data-p="dok" type="button"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg><span>Dokumentasi</span></button><button class="nv" data-p="riw" type="button"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat</span></button><button class="nv" data-p="set" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg><span>Pengaturan</span></button></aside>
+<div id="main"><div id="top"><h1 id="ttl"></h1><span class="chip" id="stat"></span><button class="btn p" id="saveBtn" type="button">Simpan</button><button class="btn y" id="previewBtn" type="button">Preview &amp; Cetak</button></div>
+<div class="pgs x">
+<section id="pg_dash"><div class="cd2"><h2>Perhitungan Dosis Obat — Instalasi Anestesi, RS Universitas Airlangga</h2><p class="mut">Data tersimpan hanya di browser dan perangkat ini. Hasil adalah perhitungan matematis, bukan rekomendasi dosis.</p><div class="row2"><button class="btn p" id="newBtn" type="button">Buat Perhitungan Baru</button><button class="btn" data-p="kalk" type="button">Kalkulator Obat</button><button class="btn" data-p="dok" type="button">Dokumentasi</button></div></div><div class="cd2"><h2>Riwayat terakhir</h2><div id="dr"></div></div></section>
+<section id="pg_pasien"><div class="cd2"><h2>Parameter tubuh</h2><div class="gr">
+<label class="key">Berat badan (kg) *<input id="bb" data-f type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 60,5" aria-describedby="bbWarn"></label>
+<label class="key">Tinggi badan (cm)<input id="tb" data-f type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 165"></label>
+<label>Umur<span class="row2" style="flex-wrap:nowrap"><input id="umur" data-f type="text" inputmode="decimal" autocomplete="off"><select id="umurSatuan" data-f aria-label="Satuan umur" style="max-width:110px"><option value="hari">hari</option><option value="bulan">bulan</option><option value="tahun" selected>tahun</option></select></span></label>
+<label class="">Tanggal operasi<input id="tgl" data-f autocomplete="off" type="date"></label></div>
+<div class="chips" style="margin-top:12px"><span class="chip">BSA <b id="bsaPrev">–</b> m²</span><span class="chip" id="kat"></span></div>
+<div class="warn" id="warn" role="alert" style="margin-top:10px"></div><div class="warn" id="bbWarn" role="alert" style="margin-top:10px"></div></div>
+<div class="cd2"><h2>Identitas pasien</h2><div class="gr"><label>Nomor Rekam Medis (No. RM)<input id="rm" data-f type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="rmErr"><span class="fe" id="rmErr" role="alert"></span></label><label class="">Nama<input id="nama" data-f autocomplete="off"></label><label class="">Diagnosis (Dx)<input id="dx" data-f autocomplete="off"></label><label class="">Operasi (Op)<input id="op" data-f autocomplete="off"></label><label class="">OK<input id="ok" data-f autocomplete="off"></label><label class="">Siap darah<input id="darah" data-f autocomplete="off"></label></div></div>
+<p class="mut" id="pvHint" aria-live="polite"></p><div class="row2"><button class="btn d" id="resetBtn" type="button">Kosongkan</button></div></section>
+<section id="pg_kalk"><div class="cd2"><div class="chips" id="sum"></div><div class="warn on" id="nobb" style="margin-top:8px">Isi berat badan di <a href="#" data-p="pasien">Data Pasien</a> untuk menghitung.</div><p class="mut" style="margin:10px 0 0">Hasil merupakan perhitungan matematis dan harus diverifikasi terhadap konsentrasi sediaan, satuan, serta protokol rumah sakit sebelum pemberian obat.</p></div>
+<div class="cd2"><div class="row2"><input id="cq" type="search" placeholder="Cari obat…" aria-label="Cari obat" style="max-width:260px"><span class="chips" id="fcs"></span></div></div><div class="gr" id="cg"></div></section>
+<section id="pg_dok"><div class="cd2"><div class="chips" id="sum2"></div></div><div class="cd2"><h2>BGA I</h2><div class="gr2"><label class="">Jam<input id="b1_0" data-f autocomplete="off"></label><label class="">pH<input id="b1_1" data-f autocomplete="off"></label><label class="">pCO₂<input id="b1_2" data-f autocomplete="off"></label><label class="">pO₂<input id="b1_3" data-f autocomplete="off"></label><label class="">HCO₃<input id="b1_4" data-f autocomplete="off"></label><label class="">BE<input id="b1_5" data-f autocomplete="off"></label><label class="">SaO₂<input id="b1_6" data-f autocomplete="off"></label><label class="">Na<input id="b1_7" data-f autocomplete="off"></label><label class="">K<input id="b1_8" data-f autocomplete="off"></label><label class="">iCa<input id="b1_9" data-f autocomplete="off"></label><label class="">Hct<input id="b1_10" data-f autocomplete="off"></label><label class="">Hb<input id="b1_11" data-f autocomplete="off"></label></div></div><div class="cd2"><h2>BGA II</h2><div class="gr2"><label class="">Jam<input id="b2_0" data-f autocomplete="off"></label><label class="">pH<input id="b2_1" data-f autocomplete="off"></label><label class="">pCO₂<input id="b2_2" data-f autocomplete="off"></label><label class="">pO₂<input id="b2_3" data-f autocomplete="off"></label><label class="">HCO₃<input id="b2_4" data-f autocomplete="off"></label><label class="">BE<input id="b2_5" data-f autocomplete="off"></label><label class="">SaO₂<input id="b2_6" data-f autocomplete="off"></label><label class="">Na<input id="b2_7" data-f autocomplete="off"></label><label class="">K<input id="b2_8" data-f autocomplete="off"></label><label class="">iCa<input id="b2_9" data-f autocomplete="off"></label><label class="">Hct<input id="b2_10" data-f autocomplete="off"></label><label class="">Hb<input id="b2_11" data-f autocomplete="off"></label></div></div><div class="cd2"><h2>Observasi hemodinamik</h2><div class="gr2"><label class="">TD<input id="h_td" data-f autocomplete="off"></label><label class="">N<input id="h_n" data-f autocomplete="off"></label><label class="">CVP<input id="h_cvp" data-f autocomplete="off"></label><label class="">SpO₂<input id="h_spo2" data-f autocomplete="off"></label><label class="">Temp<input id="h_temp" data-f autocomplete="off"></label><label class="">PA pre<input id="h_pa1" data-f autocomplete="off"></label><label class="">PA post<input id="h_pa2" data-f autocomplete="off"></label><label class="">RV pre<input id="h_rv1" data-f autocomplete="off"></label><label class="">RV post<input id="h_rv2" data-f autocomplete="off"></label><label class="">ABP (1)<input id="h_abp1" data-f autocomplete="off"></label><label class="">ABP (2)<input id="h_abp2" data-f autocomplete="off"></label><label class="">Telp<input id="h_telp" data-f autocomplete="off"></label></div></div><div class="cd2"><h2>ACT</h2><div class="gr2"><label class="">ACT awal<input id="act1" data-f autocomplete="off"></label><label class="">ACT post heparin<input id="act2" data-f autocomplete="off"></label><label class="">ACT post protamin<input id="act3" data-f autocomplete="off"></label><label class="">Pemeriksa 1<input id="act4" data-f autocomplete="off"></label><label class="">Pemeriksa 2<input id="act5" data-f autocomplete="off"></label></div></div></section>
+<section id="pg_riw"><div class="cd2"><div class="row2"><input id="hq" type="search" placeholder="Cari nama / No. RM" aria-label="Cari nama atau No. RM" style="max-width:240px"><label style="flex-direction:row;align-items:center;gap:6px">Dari<input id="hd1" type="date" style="width:auto"></label><label style="flex-direction:row;align-items:center;gap:6px">Sampai<input id="hd2" type="date" style="width:auto"></label><button class="btn bk" type="button">Backup</button><button class="btn rs" type="button">Restore</button></div></div><div id="hl"></div></section>
+<section id="pg_set"><div class="cd2"><h2>Informasi aplikasi</h2><p class="mut">Perhitungan Dosis Obat — Instalasi Anestesi, RS Universitas Airlangga. Aplikasi statis; tidak ada data dikirim ke server. Penyimpanan lokal hanya tersedia pada browser dan perangkat yang digunakan.</p><p id="sinfo" style="font-weight:700"></p></div><div class="cd2"><h2>Data lokal</h2><div class="row2"><button class="btn bk" type="button">Backup data</button><button class="btn rs" type="button">Restore data</button><button class="btn d" id="wipe" type="button">Hapus data lokal</button></div></div></section>
+</div></div></div>
+<nav id="bnav" aria-label="Navigasi utama"><button class="nv" data-p="dash" type="button"><svg viewBox="0 0 24 24"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/></svg><span>Dashboard</span></button><button class="nv" data-p="pasien" type="button"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span>Data Pasien</span></button><button class="nv" data-p="kalk" type="button"><svg viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg><span>Kalkulator Obat</span></button><button class="nv" data-p="dok" type="button"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg><span>Dokumentasi</span></button><button class="nv" data-p="riw" type="button"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span>Riwayat</span></button><button class="nv" data-p="set" type="button"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg><span>Pengaturan</span></button></nav><input type="file" id="rsf" accept="application/json,.json" hidden><div id="toast" role="status"></div>
+<div hidden><input id="dxC" value="4"><input id="dxT" value="200"><input id="dxV" value="50"><input id="dxP" value="PZ (NaCl 0,9%)"><div id="dxInfo"></div><div id="dxWarn"></div><span id="dxSum"></span><details id="dxBox"></details></div>
 <div class="pvbar" id="pvBar" role="toolbar" aria-label="Toolbar preview sebelum cetak">
  <button type="button" class="pvb" id="pvBack">&larr; Kembali ke Form</button>
- <button type="button" class="pvp" id="pvPrint">Cetak / Simpan PDF</button>
+ <button type="button" class="pvb" id="pvPdf">Simpan PDF</button><button type="button" class="pvp" id="pvPrint">Cetak</button>
  <span class="pvh">Preview lembar A4 portrait. Pada dialog cetak: skala 100%, aktifkan "Background graphics".</span>
 </div>
 <div class="pv-stage" id="pvStage" tabindex="-1">
@@ -220,22 +266,10 @@ details.card[open]>summary{border-bottom:2px solid var(--yel);padding-bottom:8px
  <div class="row">
   <div class="box"><h4>BGA I</h4><table class="blank" id="b1"></table></div>
   <div class="box"><h4>BGA II</h4><table class="blank" id="b2"></table></div>
-  <div class="box s2c"><h4>Kondisi awal</h4>
-   <table class="blank">
-    <tr><td>TD</td><td></td><td>PA pre</td><td></td><td>PA post</td><td></td></tr>
-    <tr><td>N</td><td></td><td>RV pre</td><td></td><td>RV post</td><td></td></tr>
-    <tr><td>CVP</td><td></td><td>ABP</td><td></td><td>ABP</td><td></td></tr>
-    <tr><td>SpO₂</td><td></td><td>Telp</td><td></td><td></td><td></td></tr>
-    <tr><td>Temp</td><td></td><td colspan="4"></td></tr>
-   </table></div>
-  <div class="box"><h4>ACT</h4><table class="blank">
-    <tr><td style="width:62%">ACT awal</td><td></td></tr>
-    <tr><td>ACT post heparin</td><td></td></tr>
-    <tr><td>ACT post protamin</td><td></td></tr>
-    <tr><td>Pemeriksa 1</td><td></td></tr>
-    <tr><td>Pemeriksa 2</td><td></td></tr></table></div>
+  <div class="box s2c"><h4>Kondisi awal</h4><table class="blank"><tr><td>TD</td><td><span id="p_h_td"></span></td><td>PA pre</td><td><span id="p_h_pa1"></span></td><td>PA post</td><td><span id="p_h_pa2"></span></td></tr><tr><td>N</td><td><span id="p_h_n"></span></td><td>RV pre</td><td><span id="p_h_rv1"></span></td><td>RV post</td><td><span id="p_h_rv2"></span></td></tr><tr><td>CVP</td><td><span id="p_h_cvp"></span></td><td>ABP</td><td><span id="p_h_abp1"></span></td><td>ABP</td><td><span id="p_h_abp2"></span></td></tr><tr><td>SpO₂</td><td><span id="p_h_spo2"></span></td><td>Telp</td><td><span id="p_h_telp"></span></td><td></td><td></td></tr><tr><td>Temp</td><td><span id="p_h_temp"></span></td><td colspan="4"></td></tr></table></div>
+  <div class="box"><h4>ACT</h4><table class="blank"><tr><td style="width:62%">ACT awal</td><td><span id="p_act1"></span></td></tr><tr><td>ACT post heparin</td><td><span id="p_act2"></span></td></tr><tr><td>ACT post protamin</td><td><span id="p_act3"></span></td></tr><tr><td>Pemeriksa 1</td><td><span id="p_act4"></span></td></tr><tr><td>Pemeriksa 2</td><td><span id="p_act5"></span></td></tr></table></div>
  </div>
- <p class="sub" style="margin:3px 0 0"><b>Peringatan:</b> hasil adalah perhitungan matematis dari rumus workbook sumber, bukan rekomendasi dosis. Periksa konsentrasi sediaan, satuan, dan protokol rumah sakit, lalu lakukan pemeriksaan independen oleh dua tenaga klinis sebelum pemberian.</p>
+ <p class="sub" style="margin:3px 0 0"><b>Peringatan:</b> Hasil merupakan perhitungan matematis dan harus diverifikasi terhadap konsentrasi sediaan, satuan, serta protokol rumah sakit sebelum pemberian obat. hasil adalah perhitungan matematis dari rumus workbook sumber, bukan rekomendasi dosis. Periksa konsentrasi sediaan, satuan, dan protokol rumah sakit, lalu lakukan pemeriksaan independen oleh dua tenaga klinis sebelum pemberian.</p>
 </div>
 </div>
 </div>
@@ -277,7 +311,7 @@ const CARDS=[
  ["r2","Adrenalin 0,05 mg/cc","nano",rg(10,100,10),(d,w)=>d*60*w/50000],
  ["r2","Adrenalin 0,0125 mg/cc","nano",rg(10,100,10),(d,w)=>d*60*w/12500]
 ];
-const tbl=(u,rows)=>`<table><tr><th>${u}</th><th>cc/jam</th></tr>${rows.map(([a,b])=>`<tr><td>${fd(a)}</td><td>${formatNumber(b,DEC.kartu)}</td></tr>`).join("")}</table>`;
+const tbl=(u,rows)=>`<table><tr><th>${u}</th><th>cc/jam</th></tr>${rows.map(([a,b])=>`<tr><td>${fd(a)}</td><td>${fmtTrim(b,DEC.kartu)}</td></tr>`).join("")}</table>`;
 function calc(){
  const w=num("bb")||0,h=num("tb")||0,ok=w>0;
  $("bsa").textContent=(w&&h)?formatNumber(Math.sqrt(w*h/3600),DEC.bsa):"–";
@@ -285,7 +319,7 @@ function calc(){
  CARDS.forEach(([r,t,u,ds,fn])=>{
   $(r).insertAdjacentHTML("beforeend",`<div class="box"><h4>${t}</h4>${tbl(u,ds.map(d=>[d,ok?fn(d,w):NaN]))}</div>`);
  });
- const set=(id,v)=>$(id).textContent=ok?formatNumber(v,DEC[id]):"–";
+ const set=(id,v)=>$(id).textContent=ok?(RATE.has(id)?fmtTrim(v,DEC[id]):formatNumber(v,DEC[id])):"–";
  set("milLoad",w*50*6/200);
  set("hepU",4*w*100);set("hepCc",4*w*100/1000);set("prot",4*w);set("protCc",4*w/10);set("milVol",w*50/200);
  const tx=50*w;
@@ -322,13 +356,13 @@ function dxReset(){$("dxC").value=DX_DEF.c;$("dxT").value=DX_DEF.t;$("dxV").valu
 function dexTable(w,ok){
   const s=dxState(),good=ok&&s.valid;
   $("precT").textContent="Precedex "+(s.valid?fmtP(s.c):"–")+" mcg/cc";
-  $("prec").innerHTML=`<tr><th>mcg/kg/jam</th><th>mcg/jam</th><th>cc/jam</th></tr>`+DX_DOSIS.map(d=>`<tr><td>${formatNumber(d,1)}</td><td>${good?formatNumber(d*w,DEC.dexMcg):"–"}</td><td>${good?formatNumber(d*w/s.c,DEC.precedex):"–"}</td></tr>`).join("");
+  $("prec").innerHTML=`<tr><th>mcg/kg/jam</th><th>mcg/jam</th><th>cc/jam</th></tr>`+DX_DOSIS.map(d=>`<tr><td>${formatNumber(d,1)}</td><td>${good?formatNumber(d*w,DEC.dexMcg):"–"}</td><td>${good?fmtTrim(d*w/s.c,DEC.precedex):"–"}</td></tr>`).join("");
   $("precN").innerHTML=s.valid?`Spuit ${fmtP(s.v)} cc · ${fmtP(s.t)} mcg dalam ${esc(s.p)||"(pelarut tidak diisi)"} · Loading 1 µg/kgBB dalam 10 menit<br>Dosis dalam mcg/kg/JAM (bukan per menit) · 1 cc = 1 mL`:`<b>Parameter Precedex tidak valid, periksa form.</b>`;
   $("dxInfo").textContent=!ok?"Isi berat badan pada kolom di atas untuk menghitung tabel Precedex.":s.valid?"BB "+fd(w)+" kg: tiap 1 mcg/kg/jam = "+formatNumber(w,2)+" mcg/jam = "+formatNumber(w/s.c,3)+" cc/jam":"";
   const wr=$("dxWarn");wr.textContent=s.msg.join(" ");wr.classList.toggle("on",s.msg.length>0);
 }
 const bga=["Jam","pH","pCO₂","pO₂","HCO₃","BE","SaO₂","Na","K","iCa","Hct","Hb"];
-["b1","b2"].forEach(id=>$(id).innerHTML=bga.map(x=>`<tr><td>${x}</td><td></td></tr>`).join(""));
+["b1","b2"].forEach(id=>$(id).innerHTML=bga.map(x=>`<tr><td>${x}</td><td><span id="p_${id}_${bga.indexOf(x)}"></span></td></tr>`).join(""));
 const MAP=["rm","nama","umur","op","dx","ok","darah","tgl","bb","tb"];
 const dmy=v=>v?v.split("-").reverse().join("/"):"";
 /* No. RM: diperlakukan sebagai TEKS apa adanya (nol di depan & huruf dipertahankan, tidak pernah jadi angka).
@@ -363,14 +397,14 @@ function bbCheck(){
   const s=dxState();$("dxSum").textContent=s.valid?fmtP(s.c)+" mcg/mL · "+fmtP(s.t)+" mcg/"+fmtP(s.v)+" mL":"parameter tidak valid";
   if(!s.valid)$("dxBox").open=true;
 }
-function all(){calc();sync();usia();rmCheck();bbCheck();}
+function all(){calc();sync();usia();rmCheck();bbCheck();docSync();updCards();}
 MAP.forEach(k=>$(k).addEventListener("input",all));
 $("umurSatuan").addEventListener("change",all);
 ["dxC","dxT","dxV"].forEach(id=>$(id).addEventListener("input",()=>{dxLink(id==="dxC"?"c":"t");all();}));
 $("dxP").addEventListener("input",all);
 $("rm").addEventListener("blur",()=>{$("rm").value=rmClean($("rm").value);all();});
 $("formLogo").src=document.querySelector(".logo img").src;
-$("resetBtn").addEventListener("click",()=>{if(MAP.some(k=>k!=="tgl"&&$(k).value)&&!confirm("Kosongkan semua isian?"))return;MAP.forEach(k=>$(k).value="");$("umurSatuan").value="tahun";dxReset();setToday();all();});
+$("resetBtn").addEventListener("click",()=>{if(!dirty||confirm("Kosongkan semua isian?"))newDoc();});
 function fit(){
  const sh=document.querySelector(".sheet");sh.style.zoom=1;
  const st=sh.getAttribute("style")||"";
@@ -391,6 +425,91 @@ function setJudulCetak(){
 }
 window.addEventListener("beforeprint",()=>{setJudulCetak();fit();});
 window.addEventListener("afterprint",()=>{document.querySelector(".sheet").style.zoom=1;document.title=JUDUL_AWAL;});
+/* ===== V3: NAVIGASI, KALKULATOR, PENYIMPANAN, RIWAYAT ===== */
+const $$=s=>[...document.querySelectorAll(s)];
+const RATE=new Set(["milLoad","txRate","txRateH"]);
+const NT={};
+function fmtTrim(v,d){if(typeof v!=="number"||!Number.isFinite(v))return"–";const n=Number(v.toPrecision(15));const f=NT[d]||(NT[d]=new Intl.NumberFormat("id-ID",{minimumFractionDigits:0,maximumFractionDigits:d}));return f.format(n===0?0:n);}
+const PAGES=["dash","pasien","kalk","dok","riw","set"];
+const TT={dash:"Dashboard",pasien:"Data Pasien",kalk:"Kalkulator Obat",dok:"Dokumentasi",riw:"Riwayat",set:"Pengaturan"};
+let cur=null,dirty=false,nDocs=0;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400);}
+function go(p){PAGES.forEach(x=>$("pg_"+x).hidden=x!==p);$$(".nv").forEach(b=>b.classList.toggle("on",b.dataset.p===p));$("ttl").textContent=TT[p];try{localStorage.setItem("cd_page",p)}catch(e){}
+ if(p==="riw")renderHist();if(p==="dash")renderDash();if(p==="set")renderSet();window.scrollTo(0,0);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){e.preventDefault();go(b.dataset.p);}});
+function setStat(){$("stat").textContent="Penyimpanan lokal aktif · "+nDocs+" dokumen"+(dirty?" · belum disimpan":"");$("stat").className="chip "+(dirty?"wn":"ok");}
+/* --- IndexedDB --- */
+const DB={p:null,
+ h(){return this.p||(this.p=new Promise((ok,no)=>{if(!window.indexedDB)return no(new Error("IDB"));const r=indexedDB.open("cardiodose",1);r.onupgradeneeded=()=>r.result.createObjectStore("docs",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}));},
+ async x(m,f){const db=await this.h();return new Promise((ok,no)=>{const t=db.transaction("docs",m),q=f(t.objectStore("docs"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error);});},
+ all(){return this.x("readonly",s=>s.getAll());},put(d){return this.x("readwrite",s=>s.put(d));},del(i){return this.x("readwrite",s=>s.delete(i));},clr(){return this.x("readwrite",s=>s.clear());}};
+const uid=()=>window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
+const getF=()=>{const f={};$$("[data-f]").forEach(e=>f[e.id]=e.value);return f;};
+function loadF(f){$$("[data-f]").forEach(e=>{e.value=f[e.id]!==undefined?f[e.id]:(e.tagName==="SELECT"?"tahun":"");});dirty=false;all();setStat();}
+function newDoc(){cur=null;$$("[data-f]").forEach(e=>e.value=e.tagName==="SELECT"?"tahun":"");dxReset();setToday();dirty=false;all();setStat();}
+async function refreshN(){try{nDocs=(await DB.all()).length;}catch(e){}setStat();}
+async function saveDoc(){const f=getF();if(!(num("bb")>0)&&!f.nama.trim()&&!f.rm.trim()){toast("Isi berat badan atau identitas dulu.");go("pasien");return;}
+ try{const old=cur?(await DB.all()).find(r=>r.id===cur):null;const r={id:cur||uid(),created:old?old.created:Date.now(),updated:Date.now(),f};await DB.put(r);cur=r.id;dirty=false;await refreshN();toast("Tersimpan");}catch(e){toast("Gagal menyimpan: penyimpanan lokal tidak tersedia.");}}
+function dirtyOk(){return !dirty||confirm("Ada perubahan yang belum disimpan. Lanjutkan tanpa menyimpan?");}
+document.addEventListener("input",e=>{if(e.target.matches("[data-f]")){dirty=true;setStat();}});
+$("saveBtn").addEventListener("click",saveDoc);
+$("newBtn").addEventListener("click",()=>{if(dirtyOk()){newDoc();go("pasien");}});
+/* --- Riwayat --- */
+const rowH=r=>{const f=r.f;return `<div class="hi"><div><b>${esc(f.nama||"(tanpa nama)")}</b><br><span class="mut">RM ${esc(f.rm||"–")} · Op ${esc(dmy(f.tgl)||"–")} · BB ${esc(f.bb||"–")} kg · ${new Date(r.updated).toLocaleString("id-ID")}</span></div><div class="row2" data-id="${esc(r.id)}"><button class="btn p" data-a="open" type="button">Buka</button><button class="btn" data-a="edit" type="button">Edit</button><button class="btn" data-a="prev" type="button">Preview</button><button class="btn" data-a="dup" type="button">Duplikasi</button><button class="btn d" data-a="del" type="button">Hapus</button></div></div>`;};
+async function renderHist(){let l=[];try{l=(await DB.all()).sort((a,b)=>b.updated-a.updated);}catch(e){$("hl").innerHTML='<p class="mut">Penyimpanan lokal tidak tersedia di browser ini.</p>';return;}
+ nDocs=l.length;setStat();const q=$("hq").value.toLowerCase().trim(),d1=$("hd1").value,d2=$("hd2").value;
+ l=l.filter(r=>{const f=r.f;return(!q||((f.nama||"")+" "+(f.rm||"")).toLowerCase().includes(q))&&(!d1||(f.tgl||"")>=d1)&&(!d2||(f.tgl||"")<=d2);});
+ $("hl").innerHTML=l.length?l.map(rowH).join(""):'<p class="mut">Belum ada dokumen yang cocok.</p>';}
+async function renderDash(){try{const l=(await DB.all()).sort((a,b)=>b.updated-a.updated);nDocs=l.length;setStat();$("dr").innerHTML=l.length?l.slice(0,5).map(rowH).join(""):'<p class="mut">Belum ada dokumen. Mulai dengan “Buat Perhitungan Baru”.</p>';}catch(e){$("dr").innerHTML='<p class="mut">Penyimpanan lokal tidak tersedia.</p>';}}
+async function act(e){const b=e.target.closest("[data-a]");if(!b)return;const id=b.parentNode.dataset.id,a=b.dataset.a;let r;try{r=(await DB.all()).find(x=>x.id===id);}catch(x){return;}if(!r)return;
+ if(a==="del"){if(confirm("Hapus dokumen ini? Tindakan tidak dapat dibatalkan.")){await DB.del(id);if(cur===id)cur=null;await refreshN();renderHist();renderDash();toast("Dokumen dihapus");}return;}
+ if(a==="dup"){const c={id:uid(),created:Date.now(),updated:Date.now(),f:{...r.f,nama:(r.f.nama||"")+" (salinan)"}};await DB.put(c);await refreshN();renderHist();renderDash();toast("Dokumen diduplikasi");return;}
+ if(!dirtyOk())return;cur=id;loadF(r.f);
+ if(a==="open")go("kalk");else if(a==="edit")go("pasien");else{openPreview();if(pvOn())pvFit();}}
+$("hl").addEventListener("click",act);$("dr").addEventListener("click",act);
+["hq","hd1","hd2"].forEach(i=>$(i).addEventListener("input",renderHist));
+/* --- Backup / restore / hapus --- */
+$$(".bk").forEach(b=>b.addEventListener("click",async()=>{try{const d=await DB.all();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"cardiodose",v:1,docs:d})],{type:"application/json"}));a.download="cardiodose-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup diunduh ("+d.length+" dokumen)");}catch(e){toast("Backup gagal");}}));
+$$(".rs").forEach(b=>b.addEventListener("click",()=>$("rsf").click()));
+$("rsf").addEventListener("change",async e=>{const fl=e.target.files[0];e.target.value="";if(!fl)return;try{const j=JSON.parse(await fl.text());if(j.app!=="cardiodose"||!Array.isArray(j.docs))throw 0;const ok=j.docs.filter(r=>r&&typeof r.id==="string"&&r.f&&typeof r.f==="object");if(!confirm("Pulihkan "+ok.length+" dokumen? Dokumen dengan ID sama akan ditimpa."))return;for(const r of ok)await DB.put({id:r.id,created:+r.created||Date.now(),updated:+r.updated||Date.now(),f:r.f});await refreshN();renderHist();renderSet();toast("Restore selesai ("+ok.length+" dokumen)");}catch(x){toast("File backup tidak valid");}});
+$("wipe").addEventListener("click",async()=>{if(confirm("Hapus SEMUA dokumen lokal? Tindakan tidak dapat dibatalkan. Buat backup dulu bila perlu.")){await DB.clr();cur=null;await refreshN();renderSet();toast("Data lokal dihapus");}});
+async function renderSet(){let t="Penyimpanan lokal (IndexedDB): ";try{t+="aktif · "+(await DB.all()).length+" dokumen";}catch(e){t+="tidak tersedia";}$("sinfo").textContent=t;}
+/* --- Ringkasan & dokumentasi --- */
+function docSync(){$$("[data-f]").forEach(e=>{const t=$("p_"+e.id);if(t&&!MAP.includes(e.id))t.textContent=e.value;});
+ const w=num("bb")>0,c=[($("nama").value||"(tanpa nama)"),"RM "+($("rm").value||"–"),"BB "+(w?fd(num("bb")):"–")+" kg","BSA "+$("bsa").textContent+" m²",$("kat").textContent].filter(Boolean);
+ const hh=c.map(x=>`<span class="chip">${esc(x)}</span>`).join("");$("sum").innerHTML=hh;$("sum2").innerHTML=hh;$("nobb").hidden=w;}
+/* --- Kalkulator: kartu seragam (Precedex sama persis) --- */
+const CAT={Dopamin:"Inotropik",Dobutamin:"Inotropik",Milrinon:"Inotropik",Noradrenalin:"Vasopressor",Adrenalin:"Vasopressor",Nitrocyn:"Vasodilator"};
+const UL={gamma:"gamma (µg/kg/mnt)",nano:"nano (ng/kg/mnt)",micro:"µg/menit"};
+const CALC=CARDS.map(([r,t,u,ds,fn])=>{const m=t.match(/^(\S+)\s(.+)$/);return{n:m[1],c:()=>m[2],u:UL[u],ds,fn,cat:CAT[m[1]]};});
+CALC.push({n:"Precedex",c:()=>fmtP(dxState().c)+" mcg/cc",u:"mcg/kg/jam",ds:DX_DOSIS,fn:(d,w)=>{const s=dxState();return s.valid?d*w/s.c:NaN;},cat:"Sedasi"});
+const CX=[["Milrinon loading","0,2 mg/cc","Inotropik","50 µg/kg dalam 10 menit",()=>$("milLoad").textContent+" cc/jam, 10 mnt (total "+$("milVol").textContent+" cc)"],
+["Heparin","1000 unit/cc (encerkan dari vial 5000)","Antikoagulan","4 × BB × 100 unit",()=>$("hepU").textContent+" unit = "+$("hepCc").textContent+" cc"],
+["Protamin","10 mg/cc","Antikoagulan","4 × BB mg",()=>$("prot").textContent+" mg = "+$("protCc").textContent+" cc"],
+["Transamin awal","100 mg/cc","Lainnya","50 × BB mg dalam 30 menit",()=>$("txMg").textContent+" mg → "+$("txRate").textContent+" cc/jam"],
+["Transamin maintenance","100 mg/cc","Lainnya","dosis awal ÷ 4 per jam",()=>$("txMgH").textContent+" mg/jam → "+$("txRateH").textContent+" cc/jam"]];
+const cardH=(n,c,u,body)=>`<article class="cc" data-n="${esc(n.toLowerCase())}"><header><h3>${esc(n)}</h3><span class="chip" data-c></span></header><div class="mut">Berat badan: <b class="cbb">–</b> kg</div>${body}<div class="rl">Hasil laju infus</div><div class="res">–</div><div class="rgw"></div>`;
+$("cg").innerHTML=CALC.map((c,i)=>`<article class="cc" data-i="${i}" data-cat="${c.cat}"><header><h3>${esc(c.n)}</h3><span class="chip">${esc(c.c())}</span></header><div class="mut">Berat badan: <b class="cbb">–</b> kg</div><label>Dosis<input class="cd" inputmode="decimal" autocomplete="off" aria-label="Dosis ${esc(c.n)}"></label><label>Satuan<select aria-label="Satuan dosis"><option>${esc(c.u)}</option></select></label><div class="rl">Hasil laju infus</div><div class="res">–</div><div class="rgw" role="alert"></div><details><summary>Tabel dosis</summary><div class="tb"></div></details></article>`).join("")+
+ CX.map((x,i)=>`<article class="cc" data-x="${i}" data-cat="${x[2]}"><header><h3>${esc(x[0])}</h3><span class="chip">${esc(x[1])}</span></header><div class="mut">Berat badan: <b class="cbb">–</b> kg</div><div class="mut">Rumus: ${esc(x[3])}</div><div class="rl">Hasil</div><div class="res s">–</div></article>`).join("");
+const CATS=["Semua","Inotropik","Vasopressor","Vasodilator","Sedasi","Antikoagulan","Lainnya"];let fcat="Semua";
+$("fcs").innerHTML=CATS.map((c,i)=>`<button class="fc${i?"":" on"}" type="button">${c}</button>`).join("");
+function filt(){const q=$("cq").value.toLowerCase().trim();$$("#cg .cc").forEach(e=>{const t=e.querySelector("h3").textContent.toLowerCase();e.classList.toggle("h",!((fcat==="Semua"||e.dataset.cat===fcat)&&(!q||t.includes(q))));});}
+$("fcs").addEventListener("click",e=>{const b=e.target.closest(".fc");if(!b)return;fcat=b.textContent;$$(".fc").forEach(x=>x.classList.toggle("on",x===b));filt();});$("cq").addEventListener("input",filt);
+function updCards(){const w=num("bb"),ok=w>0;$$(".cbb").forEach(e=>e.textContent=ok?fd(w):"–");
+ $$("#cg [data-i]").forEach(el=>{const c=CALC[+el.dataset.i],inp=el.querySelector(".cd"),t=inp.value.trim().replace(",","."),d=t===""?NaN:Number(t),R=el.querySelector(".res"),G=el.querySelector(".rgw");
+  el.querySelector(".chip").textContent=c.c();const bad=t!==""&&!(d>0);inp.setAttribute("aria-invalid",bad);
+  R.textContent=ok&&d>0?fmtTrim(c.fn(d,w),3)+" mL/jam":"–";
+  const lo=Math.min(...c.ds),hi=Math.max(...c.ds);G.textContent=bad?"Dosis harus angka lebih dari 0.":(d>0&&(d<lo||d>hi))?"Di luar rentang tabel ("+fd(lo)+"–"+fd(hi)+" "+c.u+"). Periksa kembali.":(d>0&&!ok)?"Isi berat badan dulu.":"";
+  el.querySelector(".tb").innerHTML=tbl(c.u,c.ds.map(x=>[x,ok?c.fn(x,w):NaN]));});
+ $$("#cg [data-x]").forEach(el=>{el.querySelector(".res").textContent=ok?CX[+el.dataset.x][4]():"–";});}
+function pvFit(){const p=document.querySelector(".pv-paper");p.style.zoom=Math.min(1,(innerWidth-16)/794).toFixed(3);}
+$("previewBtn").addEventListener("click",()=>setTimeout(()=>{if(pvOn())pvFit();},0));
+$("pvPdf").addEventListener("click",printPreview);
+window.addEventListener("resize",()=>{if(pvOn())pvFit();});
+window.addEventListener("beforeprint",()=>{document.querySelector(".pv-paper").style.zoom="";});
+window.addEventListener("afterprint",()=>{if(pvOn())pvFit();});
+$("cg").addEventListener("input",updCards);
+
 function setToday(){const d=new Date(),p=n=>String(n).padStart(2,"0");$("tgl").value=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());}
 setToday();all();
 /* ===== PREVIEW SEBELUM CETAK =====
@@ -426,6 +545,8 @@ $("pvPrint").addEventListener("click",printPreview);
 /* afterprint lama mereset zoom ke 1; saat masih di preview, skala satu halaman dipasang lagi. */
 window.addEventListener("afterprint",()=>{if(pvOn())fit();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pvOn())closePreview();});
+DB.all().then(l=>{nDocs=l.length;setStat()}).catch(()=>{$("stat").textContent="Penyimpanan lokal tidak tersedia"});
+{let p="dash";try{p=localStorage.getItem("cd_page")||"dash"}catch(e){}go(PAGES.includes(p)?p:"dash");}
 </script>
 </body>
 </html>
