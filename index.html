@@ -548,5 +548,83 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pvOn())closePreview
 DB.all().then(l=>{nDocs=l.length;setStat()}).catch(()=>{$("stat").textContent="Penyimpanan lokal tidak tersedia"});
 {let p="dash";try{p=localStorage.getItem("cd_page")||"dash"}catch(e){}go(PAGES.includes(p)?p:"dash");}
 </script>
-</body>
+<!--redesign-v1-->
+<style>
+@media screen{
+#shell,#bnav,.pvbar{--navy:#123653;--yel:#E9B949;--lb:#F4F8FC;--line:#DCE5EF;--ok:#159B75;--wn:#8a5a00;--bad:#D94B4B;color:#183047}
+#side{background:#0C2945}
+#top{background:#123653;color:#fff;padding-top:calc(10px + env(safe-area-inset-top))}
+#stat{font-size:11px}
+body:not([data-pg=pasien]):not([data-pg=kalk]):not([data-pg=dok]) #saveBtn,body:not([data-pg=dok]) #previewBtn{display:none}
+#top .btn{border-color:#E9B949}#top .btn.p{background:#fff;color:#123653}
+.pgs{margin:0 auto}
+.cd2,.cc,.hi{border-radius:16px;box-shadow:0 2px 8px #12365310}
+.btn,.x input,.x select{border-radius:12px}
+#sum,#sum2{background:#EAF3FC;border-radius:14px;padding:10px;cursor:pointer}
+#cg{align-items:start}
+.cc>.chip{align-self:start}.cc header .chip{background:#EAF3FC;color:#2864A5}
+.cc .res{background:#EAF3FC;border-left:0;text-align:center;font-variant-numeric:tabular-nums;color:#0C2945}
+.cc:has(.rgw:not(:empty)) .res{background:#FFF3DC}
+.cc:has([aria-invalid=true]) .res{background:#FDECEC}
+.cc[data-cat=Vasodilator][data-i]>.mut{display:none}
+#fcs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:3px}.fc{white-space:nowrap;min-height:40px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero b{display:block;font-size:20px}
+.go{width:100%;min-height:54px;margin-bottom:12px;border:0;border-radius:14px;background:#123653;color:#fff;font:700 16px inherit}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tiles button{min-height:64px;border:1px solid var(--line);border-radius:14px;background:#fff;color:#123653;font:700 14px inherit}
+.dose{flex-basis:100%;margin:0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px}
+#bnav [data-p=pasien],#bnav [data-p=riw],#bnav [data-p=set]{display:none}
+#bnav{background:#0C2945}#bnav .nv{font-size:11px;min-height:52px}
+}
+@media screen and (max-width:820px){#main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.gr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(()=>{
+const all$=s=>[...document.querySelectorAll(s)];
+const el=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild;};
+/* Dosis ikut tersimpan (field tambahan; data lama tetap terbaca) */
+all$("#cg .cd").forEach(e=>{e.id="ds_"+e.closest("[data-i]").dataset.i;e.setAttribute("data-f","");});
+/* Beranda */
+const dash=$("pg_dash");dash.firstElementChild.hidden=true;
+dash.prepend(el(`<div><div class="hero"><span class="mut">Pasien aktif</span><b id="hn"></b><span id="hi"></span></div>
+<button class="go" data-p="pasien" type="button">Mulai Perhitungan</button>
+<div class="tiles"><button data-p="kalk">Kalkulator Obat</button><button data-p="dok">Dokumentasi</button><button data-p="riw">Riwayat</button><button data-p="set">Pengaturan</button></div>
+<p class="mut">Data tersimpan hanya di perangkat ini. Hasil adalah perhitungan matematis, bukan rekomendasi dosis.</p></div>`));
+dash.querySelector("#newBtn").textContent="Pasien Baru";
+dash.querySelector(".hero").append($("newBtn"));
+/* Menu Lainnya */
+document.querySelector(".pgs").append(el(`<section id="pg_more" hidden><div class="tiles"><button data-p="pasien">Data Pasien</button><button data-p="riw">Riwayat</button><button data-p="set">Pengaturan</button></div></section>`));
+PAGES.push("more");TT.more="Lainnya";TT.dash="Beranda";
+const more=el(`<button class="nv" data-p="more" type="button"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Lainnya</span></button>`);
+$("bnav").append(more);
+document.querySelector("#bnav [data-p=dash] span").textContent="Beranda";
+document.querySelector("#bnav [data-p=kalk] span").textContent="Kalkulator";
+const oldGo=go;
+go=p=>{oldGo(p);document.body.dataset.pg=p;if(["pasien","riw","set"].includes(p))more.classList.add("on");};
+/* Ringkasan pasien */
+const oldSync=docSync;
+docSync=()=>{oldSync();$("hn").textContent=$("nama").value||"Belum ada nama";
+$("hi").textContent="RM "+($("rm").value||"–")+", BB "+($("bb").value||"–")+" kg"+($("umur").value?", "+$("umur").value+" "+$("umurSatuan").value:"");};
+["sum","sum2"].forEach(i=>$(i).dataset.p="pasien");
+/* Pencarian kosong */
+const none=el(`<p class="mut" hidden>Obat tidak ditemukan. Ubah kata kunci atau pilih kategori Semua.</p>`);$("cg").before(none);
+const chk=()=>none.hidden=!!document.querySelector("#cg .cc:not(.h)");
+$("cq").addEventListener("input",chk);$("fcs").addEventListener("click",chk);
+/* Filter cepat riwayat (berdasarkan tanggal operasi) */
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const quick=el(`<div class="row2" style="margin-top:10px"><span class="mut">Tgl operasi:</span></div>`);
+[["Semua",null],["Hari ini",0],["7 hari",6],["30 hari",29]].forEach(([t,n])=>{const b=el(`<button class="fc" type="button">${t}</button>`);
+b.onclick=()=>{$("hd1").value=n===null?"":iso(new Date(Date.now()-n*864e5));$("hd2").value=n===null?"":iso(new Date());renderHist();};quick.append(b);});
+$("pg_riw").firstElementChild.append(quick);
+/* Dosis dan hasil di riwayat */
+const detail=async box=>{const docs=await DB.all();box.querySelectorAll(".hi").forEach(h=>{
+const r=docs.find(d=>d.id===h.querySelector("[data-id]").dataset.id);if(!r||h.querySelector(".dose"))return;
+const w=Number(String(r.f.bb||"").replace(",",".")),li=CALC.map((c,i)=>{const d=Number(String(r.f["ds_"+i]||"").replace(",","."));
+return d>0&&w>0?`<li>${esc(c.n)} ${esc(c.c())}: ${fd(d)} ${esc(c.u)} = <b>${fmtTrim(c.fn(d,w),3)} mL/jam</b></li>`:"";}).join("");
+if(li)h.append(el(`<ul class="dose">${li}</ul>`));});};
+["hl","dr"].forEach(i=>new MutationObserver(()=>detail($(i))).observe($(i),{childList:true}));
+docSync();go(PAGES.find(p=>!$("pg_"+p).hidden)||"dash");
+})();
+</script></body>
 </html>
